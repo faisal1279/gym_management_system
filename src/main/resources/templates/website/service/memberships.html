@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/global.css}">
+    <link rel="stylesheet" th:href="@{/css/navbar.css}">
+    <link rel="stylesheet" th:href="@{/css/common-hero-section.css}">
+    <link rel="stylesheet" th:href="@{/css/class-provide.css}">
+    <link rel="stylesheet" th:href="@{/css/footer.css}">
+
+
+    <title>memberships</title>
+</head>
+<body>
+<!-- Navbar -->
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<!-- Hero -->
+<div th:replace="~{fragments/hero-section :: hero(
+        'Memberships',
+        'Feel free to reach out for membership and training inquiries.',
+        @{/images/hero/bg-page2.webp}
+)}"></div>
+<section class="membership-section">
+<div class="container py-5">
+
+    <h2 class="text-center fw-bold mb-5">Membership Plans</h2>
+
+    <div class="row g-4">
+        <div class="col-lg-4 col-md-6"
+             th:each="m : ${memberships}">
+
+            <div class="membership-card">
+
+                <div class="membership-img">
+                    <img th:src="@{/images/priceplan/pricing1.webp}" alt="">
+                    <h6 th:text="${m.name}"></h6>
+                </div>
+
+                <h3 class="price" th:text="${m.price + ' ৳'}"></h3>
+
+                <p class="per-month"
+                   th:text="${m.durationInDays + ' days'}"></p>
+
+                <!-- Features -->
+                <ul>
+                    <li th:each="f : ${m.features}"
+                        th:text="${f.featureName}"></li>
+                </ul>
+
+                <a th:href="@{/memberships}"
+                   class="btn btn-dark">
+                    JOIN TODAY
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+    </section>
+<!-- Footer -->
+<div th:replace="~{fragments/footer :: footer}"></div>
+
+<script th:src="@{/js/navbar.js}"></script>
+<script th:src="@{/js/logout.js}"></script>
+
+</body>
+</html>

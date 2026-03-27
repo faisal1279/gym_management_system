@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      lang="en">
+<body>
+<!-- Sidebar -->
+<aside th:fragment="sidebar" class="sidebar">
+    <h2>Gym Management</h2>
+    <ul>
+        <li><a th:href="@{/admin/dashboard}"><i class="ri-dashboard-line"></i> Dashboard</a></li>
+        <li><a th:href="@{/admin/users}"><i class="ri-group-line"></i> All Users</a></li>
+        <li><a th:href="@{/admin/trainers}"><i class="ri-user-star-line"></i> Trainers</a></li>
+        <li><a th:href="@{/admin/blogs}"><i class="ri-user-star-line"></i> Blogs</a></li>
+        <li><a th:href="@{/admin/members}"><i class="ri-user-line"></i> Members</a></li>
+        <li><a th:href="@{/admin/memberships}"><i class="ri-wallet-line"></i> Memberships</a></li>
+        <li><a th:href="@{/admin/attendance}"><i class="ri-calendar-check-line"></i> Attendance</a></li>
+        <li><a th:href="@{/admin/exercise}"><i class="ri-dumbbell-line"></i> Exercises</a></li>
+        <li><a th:href="@{/admin/payments}"><i class="ri-coupon-3-line"></i> Payments</a></li>
+        <li><a th:href="@{/profile}"><i class="ri-user-settings-line"></i><span>Profile</span></a></li>
+        <li><a href="#"><i class="ri-file-chart-line"></i> Reports</a></li>
+    </ul>
+</aside>
+</body>
+</html>

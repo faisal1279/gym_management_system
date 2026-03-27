@@ -1,0 +1,293 @@
+<!--<!DOCTYPE html>-->
+<!--<html lang="en" xmlns:th="http://www.thymeleaf.org">-->
+<!--<head>-->
+<!--    <meta charset="UTF-8">-->
+<!--    <meta name="viewport" content="width=device-width, initial-scale=1.0">-->
+<!--    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">-->
+<!--    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">-->
+<!--    <link rel="stylesheet" th:href="@{/css/global.css}">-->
+<!--    <link rel="stylesheet" th:href="@{/css/navbar.css}">-->
+<!--    <link rel="stylesheet" th:href="@{/css/common-hero-section.css}">-->
+<!--    <link rel="stylesheet" th:href="@{/css/footer.css}">-->
+
+
+<!--    <title>Blog Details</title>-->
+<!--    <style>-->
+<!--        .blog-details{-->
+<!--            max-width:1000px;-->
+<!--        }-->
+
+<!--        /* Title */-->
+<!--        .blog-title{-->
+<!--            font-weight:800;-->
+<!--            font-size:38px;-->
+<!--            line-height:1.3;-->
+<!--        }-->
+
+<!--        /* Meta */-->
+<!--        .blog-meta{-->
+<!--            color:#777;-->
+<!--            font-size:14px;-->
+<!--            display:flex;-->
+<!--            flex-wrap:wrap;-->
+<!--            gap:20px;-->
+<!--        }-->
+
+<!--        /* Main image */-->
+<!--        .blog-main-img img{-->
+<!--            width:100%;-->
+<!--            border-radius:10px;-->
+<!--            box-shadow:0 10px 30px rgba(0,0,0,0.08);-->
+<!--        }-->
+
+<!--        /* Paragraph */-->
+<!--        .blog-paragraph p{-->
+<!--            font-size:18px;-->
+<!--            line-height:1.9;-->
+<!--            color:#444;-->
+<!--            margin-bottom:18px;-->
+<!--        }-->
+
+<!--        /* Image card */-->
+<!--        .blog-image-card{-->
+<!--            overflow:hidden;-->
+<!--            border-radius:10px;-->
+<!--        }-->
+
+<!--        .blog-image-card img{-->
+<!--            transition:0.4s;-->
+<!--        }-->
+
+<!--        .blog-image-card:hover img{-->
+<!--            transform:scale(1.05);-->
+<!--        }-->
+<!--    </style>-->
+<!--</head>-->
+<!--<body>-->
+<!--&lt;!&ndash; Navbar &ndash;&gt;-->
+<!--<div th:replace="~{fragments/navbar :: navbar}"></div>-->
+
+<!--&lt;!&ndash; Hero &ndash;&gt;-->
+<!--<div th:replace="~{fragments/hero-section :: hero(-->
+<!--        'Blog Details',-->
+<!--        'Feel free to reach out for membership and training inquiries.',-->
+<!--        @{/images/hero/bg-page2.webp}-->
+<!--)}"></div>-->
+
+<!--<div class="container blog-details py-5">-->
+
+<!--    <div class="row justify-content-center">-->
+
+<!--        <div class="col-lg-9">-->
+
+<!--            &lt;!&ndash; Title &ndash;&gt;-->
+<!--            <h1 class="blog-title mb-3"-->
+<!--                th:text="${blog.title}">-->
+<!--            </h1>-->
+
+<!--            &lt;!&ndash; Meta &ndash;&gt;-->
+<!--            <div class="blog-meta mb-4">-->
+
+<!--<span class="me-4">-->
+<!--<i class="ri-price-tag-3-line"></i>-->
+<!--<span th:text="${blog.category}"></span>-->
+<!--</span>-->
+
+<!--                <span>-->
+<!--<i class="ri-calendar-line"></i>-->
+<!--<span th:text="${#temporals.format(blog.createdAt,'dd MMM yyyy')}"></span>-->
+<!--</span>-->
+
+<!--            </div>-->
+
+<!--            &lt;!&ndash; First Image &ndash;&gt;-->
+<!--            <div th:if="${blog.images.size() > 0}"-->
+<!--                 class="blog-main-img mb-4">-->
+
+<!--                <img th:src="@{'/uploads/blog/' + ${blog.images[0].imageUrl}}"-->
+<!--                     class="img-fluid rounded">-->
+
+<!--            </div>-->
+
+<!--            &lt;!&ndash; First paragraphs &ndash;&gt;-->
+<!--            <div th:each="p, stat : ${paragraphs}"-->
+<!--                 th:if="${stat.index < 2}"-->
+<!--                 class="blog-paragraph">-->
+
+<!--                <p th:text="${p}"></p>-->
+
+<!--            </div>-->
+
+<!--            &lt;!&ndash; Other Images &ndash;&gt;-->
+<!--            <div class="row g-3 my-4">-->
+
+<!--                <div class="col-md-6"-->
+<!--                     th:each="img, stat : ${blog.images}"-->
+<!--                     th:if="${stat.index > 0}">-->
+
+<!--                    <div class="blog-image-card">-->
+
+<!--                        <img th:src="@{'/uploads/blog/' + ${img.imageUrl}}"-->
+<!--                             class="img-fluid rounded">-->
+
+<!--                    </div>-->
+
+<!--                </div>-->
+
+<!--            </div>-->
+
+<!--            &lt;!&ndash; Remaining paragraphs &ndash;&gt;-->
+<!--            <div th:each="p, stat : ${paragraphs}"-->
+<!--                 th:if="${stat.index >= 2}"-->
+<!--                 class="blog-paragraph">-->
+
+<!--                <p th:text="${p}"></p>-->
+
+<!--            </div>-->
+
+<!--        </div>-->
+
+<!--    </div>-->
+
+<!--</div>-->
+
+<!--&lt;!&ndash; Footer &ndash;&gt;-->
+<!--<div th:replace="~{fragments/footer :: footer}"></div>-->
+
+<!--<script th:src="@{/js/navbar.js}"></script>-->
+<!--<script th:src="@{/js/logout.js}"></script>-->
+
+<!--</body>-->
+<!--</html>-->
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/global.css}">
+    <link rel="stylesheet" th:href="@{/css/navbar.css}">
+    <link rel="stylesheet" th:href="@{/css/common-hero-section.css}">
+    <link rel="stylesheet" th:href="@{/css/footer.css}">
+
+    <title th:text="${blog.title}">Blog Details</title>
+
+    <style>
+        .blog-details { max-width: 1000px; }
+
+        .blog-title { font-weight: 800; font-size: 38px; line-height: 1.3; }
+
+        .blog-meta {
+            color: #777;
+            font-size: 14px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .blog-main-img img {
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            margin-bottom: 20px;
+        }
+
+        .blog-paragraph p {
+            font-size: 18px;
+            line-height: 1.9;
+            color: #444;
+            margin-bottom: 18px;
+        }
+
+        .blog-image-card { overflow: hidden; border-radius: 10px; }
+
+        .blog-image-card img { transition: 0.4s; }
+
+        .blog-image-card:hover img { transform: scale(1.05); }
+    </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<!-- Hero -->
+<div th:replace="~{fragments/hero-section :: hero(
+        'Blog Details',
+        'Read our latest insights and updates.',
+        @{/images/hero/bg-page2.webp}
+)}"></div>
+
+<div class="container blog-details py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-9">
+
+            <!-- Title -->
+            <h1 class="blog-title mb-3" th:text="${blog.title}"></h1>
+
+            <!-- Meta -->
+            <div class="blog-meta mb-4">
+                <span class="me-4">
+                    <i class="ri-price-tag-3-line"></i>
+                    <span th:text="${blog.category}"></span>
+                </span>
+                <span class="me-4">
+                    <i class="ri-user-line"></i>
+                    <span th:text="${blog.author.lastName}"></span>
+                </span>
+                <span>
+                    <i class="ri-calendar-line"></i>
+                    <span th:text="${#temporals.format(blog.createdAt,'dd MMM yyyy')}"></span>
+                </span>
+            </div>
+
+            <!-- Main Image: Cover or First Image -->
+            <div class="blog-main-img mb-4" th:if="${blog.coverImage != null}">
+                <img th:src="@{'/uploads/blog/' + ${blog.coverImage}}" alt="Cover Image">
+            </div>
+
+            <div class="blog-main-img mb-4" th:if="${blog.coverImage == null and blog.images.size() > 0}">
+                <img th:src="@{'/uploads/blog/' + ${blog.images[0].imageUrl}}" alt="First Blog Image">
+            </div>
+
+            <!-- First 2 paragraphs -->
+            <div th:each="p, stat : ${paragraphs}" th:if="${stat.index < 2}" class="blog-paragraph">
+                <p th:utext="${p}"></p>
+            </div>
+
+            <!-- Remaining images (skip first if used as main) -->
+            <div class="row g-3 my-4" th:if="${blog.images.size() > 0}">
+                <div class="col-md-6" th:each="img, stat : ${blog.images}"
+                     th:if="${!(stat.index == 0 and blog.coverImage == null)}">
+                    <div class="blog-image-card">
+                        <img th:src="@{'/uploads/blog/' + ${img.imageUrl}}" class="img-fluid rounded">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Remaining paragraphs -->
+            <div th:each="p, stat : ${paragraphs}" th:if="${stat.index >= 2}" class="blog-paragraph">
+                <p th:utext="${p}"></p>
+            </div>
+
+            <!-- Back to list button -->
+            <div class="mt-4">
+                <a th:href="@{/blogs}" class="btn btn-secondary">
+                    <i class="ri-arrow-left-line"></i> Back to Blog List
+                </a>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- Footer -->
+<div th:replace="~{fragments/footer :: footer}"></div>
+
+<script th:src="@{/js/navbar.js}"></script>
+<script th:src="@{/js/logout.js}"></script>
+
+</body>
+</html>
